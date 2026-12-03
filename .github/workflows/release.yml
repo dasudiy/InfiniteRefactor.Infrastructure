@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # needed to create GitHub Release
+      id-token: write   # OIDC for NuGet Trusted Publishing
 
     steps:
       - name: Checkout
@@ -44,9 +45,17 @@ jobs:
           files: ./nupkgs/*.nupkg
           generate_release_notes: true   # auto-generates changelog from commits
 
+      # Exchange GitHub OIDC token for a short-lived NuGet API key (Trusted Publishing).
+      # nuget.org: Trusted Publishing → owner dasudiy, repo InfiniteRefactor.Infrastructure, workflow release.yml
+      - name: Login to NuGet (OIDC)
+        id: nuget_login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push to NuGet
         run: |
           dotnet nuget push ./nupkgs/*.nupkg \
-            --api-key ${{ secrets.NUGET_API_KEY }} \
+            --api-key ${{ steps.nuget_login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
