@@ -13,6 +13,12 @@ namespace InfiniteRefactor.Infrastructure.DataService.Common.Processor
         public int BanTime { get; set; } = 3600;
         public string ErrorMessage { get; set; } = "Access denied";
 
+        public Fail2BanAttribute()
+        {
+            // RestApiProcessor (priority 1) clears the exception before later processors run.
+            Priority = 2;
+        }
+
         public static MemoryCache memoryCache = new MemoryCache(new MemoryCacheOptions());
 
         public ProcessResult Process(DataServiceRequest request)
