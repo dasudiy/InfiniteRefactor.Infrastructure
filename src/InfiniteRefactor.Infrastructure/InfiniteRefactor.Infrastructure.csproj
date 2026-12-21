@@ -40,7 +40,7 @@
         <!--<PackageReference Include="Dapper" Version="2.1.66" />-->
         <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
         <PackageReference Include="NLog" Version="6.0.1" />
-        <PackageReference Include="YamlDotNet" Version="16.3.0" />
+        <PackageReference Include="YamlDotNet" Version="18.1.2" />
         <!--<PackageReference Include="CsQuery.Core" Version="2.0.1" />
         <PackageReference Include="BouncyCastle.Cryptography" Version="2.5.1" />
         <PackageReference Include="StackExchange.Redis" Version="2.8.41" />-->
